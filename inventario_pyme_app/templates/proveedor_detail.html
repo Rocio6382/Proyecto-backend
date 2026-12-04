@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Detalle Proveedor | Inventario PyME{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-lg rounded-4 p-4 bg-light mx-auto" style="max-width: 700px;">
+    <div class="card-body">
+        <h3 class="fw-bold text-primary mb-3"><i class="bi bi-building me-2"></i>{{ object.nombre_empresa }}</h3>
+        <hr>
+        <p><strong>RUT:</strong> {{ object.rut }}</p>
+        <p><strong>Email:</strong> {{ object.email }}</p>
+        <p><strong>Teléfono:</strong> {{ object.telefono }}</p>
+        <p><strong>Dirección:</strong> {{ object.direccion|default:"No especificada" }}</p>
+        <p><strong>Activo:</strong> {{ object.activo|yesno:"Sí,No" }}</p>
+        <p><strong>Registrado el:</strong> {{ object.created_at|date:"d/m/Y H:i" }}</p>
+        <div class="mt-4 d-flex gap-2">
+            <a href="{% url 'proveedor_update' object.pk %}" class="btn btn-warning rounded-pill px-4">Editar</a>
+            <a href="{% url 'proveedor_delete' object.pk %}" class="btn btn-danger rounded-pill px-4">Eliminar</a>
+            <a href="{% url 'proveedor_list' %}" class="btn btn-secondary rounded-pill px-4 ms-auto">Volver</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

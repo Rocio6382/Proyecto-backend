@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Detalle Categoría | Inventario PyME{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-lg rounded-4 p-4 bg-light mx-auto" style="max-width: 700px;">
+    <div class="card-body">
+        <h3 class="fw-bold text-primary mb-3"><i class="bi bi-tag me-2"></i>{{ object.nombre }}</h3>
+        <hr>
+        <p><strong>Descripción:</strong> {{ object.descripcion|default:"Sin descripción" }}</p>
+        <p><strong>Fecha de creación:</strong> {{ object.created_at|date:"d/m/Y H:i" }}</p>
+        <p><strong>Última actualización:</strong> {{ object.updated_at|date:"d/m/Y H:i" }}</p>
+        <div class="mt-4 d-flex gap-2">
+            <a href="{% url 'categoria_update' object.pk %}" class="btn btn-warning rounded-pill px-4">Editar</a>
+            <a href="{% url 'categoria_delete' object.pk %}" class="btn btn-danger rounded-pill px-4">Eliminar</a>
+            <a href="{% url 'categoria_list' %}" class="btn btn-secondary rounded-pill px-4 ms-auto">Volver</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

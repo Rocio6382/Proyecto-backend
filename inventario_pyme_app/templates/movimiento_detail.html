@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Detalle Movimiento | Inventario PyME{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-lg rounded-4 p-4 bg-light mx-auto" style="max-width: 700px;">
+    <div class="card-body">
+        <h3 class="fw-bold text-primary mb-3"><i class="bi bi-arrow-left-right me-2"></i>Movimiento #{{ object.id }}</h3>
+        <hr>
+        <p><strong>Producto:</strong> {{ object.producto }}</p>
+        <p><strong>Tipo de Movimiento:</strong> {{ object.get_tipo_movimiento_display }}</p>
+        <p><strong>Cantidad:</strong> {{ object.cantidad }}</p>
+        <p><strong>Motivo:</strong> {{ object.motivo }}</p>
+        <p><strong>Usuario que registró:</strong> {{ object.usuario_registro }}</p>
+        <p><strong>Fecha y Hora:</strong> {{ object.fecha_movimiento|date:"d/m/Y H:i" }}</p>
+        <div class="mt-4 d-flex gap-2">
+            <a href="{% url 'movimiento_update' object.pk %}" class="btn btn-warning rounded-pill px-4">Editar</a>
+            <a href="{% url 'movimiento_delete' object.pk %}" class="btn btn-danger rounded-pill px-4">Eliminar</a>
+            <a href="{% url 'movimiento_list' %}" class="btn btn-secondary rounded-pill px-4 ms-auto">Volver</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
