@@ -1,14 +1,26 @@
-# Entorno virtual (según tu carpeta en pantalla)
+# Variables de entorno y credenciales (NUNCA subir a GitHub)
+.env
+.env.*
+.env.pdf
+!.env.example
+
+# Entorno virtual
 ambiente/
 .venv/
+venv/
 env/
 
-# Archivos de caché de Python
+# Archivos de caché y compilados de Python
 __pycache__/
 *.py[cod]
+*$py.class
 
-# Base de datos local (opcional)
+# Base de datos local
 db.sqlite3
+db.sqlite3-journal
 
-# Configuración de VS Code
+# Archivos de sistema y editores
 .vscode/
+.idea/
+.DS_Store
+Thumbs.db

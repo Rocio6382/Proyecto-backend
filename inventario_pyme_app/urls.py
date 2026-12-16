@@ -19,7 +19,8 @@ urlpatterns = [
     # 2. Autenticación y Registro de Usuarios
     path('login/', auth_views.LoginView.as_view(
         template_name='login.html',
-        authentication_form=LoginForm
+        authentication_form=LoginForm,
+        redirect_authenticated_user=True
     ), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('registro/', views.RegistroUsuarioView.as_view(), name='registro'),
